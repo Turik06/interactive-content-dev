@@ -1,4 +1,1 @@
 /vendor/
-composer.lock
-.env
-.phpunit.cache/
