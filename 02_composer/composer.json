@@ -43,7 +43,12 @@
         }
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "validate": "composer validate --strict",
+        "check": [
+            "@validate",
+            "@test"
+        ]
     },
     "config": {
         "sort-packages": true,
