@@ -15,8 +15,8 @@
 | 11 | Онлайн-оплата | `yoomoney/yookassa-sdk-php` |
 | 12 | Тестирование | `phpunit/phpunit` (require-dev) |
 
-Необязательные расширения (`ext-redis`, `ext-apcu`) вынесены в `suggest`, тестовый фреймворк PHPUnit — в `require-dev`, чтобы не попадать в production-окружение.  
-Директория `vendor/` в git не коммитится (прописана в `.gitignore`).
+Опциональные системные расширения (`ext-redis`, `ext-apcu`) вынесены в секцию `suggest` как рекомендации для ускорения кеша. Фреймворк тестирования PHPUnit изолирован в `require-dev`, что исключает его установку в рабочий контур (production) при выполнении `composer install --no-dev`.  
+Каталог сторонних пакетов `vendor/` исключен из системы контроля версий через `.gitignore`, а lock-файл `composer.lock` фиксируется в репозитории для обеспечения воспроизводимости сборок.
 
 **Установка:** `composer install`  
 **Запуск тестов:** `composer test`
