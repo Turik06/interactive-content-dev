@@ -15,7 +15,7 @@ class HomeworkRoutesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Добро пожаловать в веб-приложение на Laravel');
+        $response->assertSee('Главная страница');
     }
 
     /**
@@ -89,6 +89,6 @@ class HomeworkRoutesTest extends TestCase
         $response = $this->get('/feedback/list');
 
         $response->assertStatus(200);
-        $response->assertSee('Сохраненные данные');
+        $response->assertSee('Таблица данных');
     }
 }

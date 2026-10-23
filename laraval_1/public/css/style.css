@@ -1,198 +1,122 @@
-/* Простые и понятные базовые стили */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
+/* Базовые простые стили студенческой работы */
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background-color: #f8fafc;
-    color: #334155;
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-/* Шапка (Header) */
-header {
+    font-family: Arial, sans-serif;
+    margin: 20px;
     background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 15px 30px;
+    color: #000000;
+    line-height: 1.5;
 }
 
-.nav-container {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
 }
 
-.logo {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #0f172a;
-    text-decoration: none;
+header h2 {
+    margin: 0 0 10px 0;
 }
 
 nav a {
-    color: #475569;
-    text-decoration: none;
-    margin-left: 20px;
-    font-weight: 500;
-    padding: 6px 12px;
-    border-radius: 6px;
-    transition: background-color 0.2s, color 0.2s;
+    margin-right: 15px;
+    color: #0000ee;
+    text-decoration: underline;
+    font-size: 16px;
 }
 
-nav a:hover, nav a.active {
-    background-color: #f1f5f9;
-    color: #2563eb;
+nav a:hover {
+    color: #000088;
 }
 
-/* Основной контент (Main) */
+nav a.active {
+    font-weight: bold;
+    color: #000000;
+}
+
 main {
-    flex: 1;
-    max-width: 1000px;
-    width: 100%;
-    margin: 30px auto;
-    padding: 0 20px;
+    margin-bottom: 30px;
 }
 
-.card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+footer {
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #555555;
 }
 
-h1 {
-    font-size: 1.8rem;
-    margin-bottom: 16px;
-    color: #0f172a;
+/* Форма */
+.form-field {
+    margin-bottom: 15px;
 }
 
-h2 {
-    font-size: 1.3rem;
-    margin-bottom: 12px;
-    color: #1e293b;
-}
-
-p {
-    margin-bottom: 12px;
-}
-
-/* Формы */
-.form-group {
-    margin-bottom: 16px;
-}
-
-label {
+.form-field label {
     display: block;
-    margin-bottom: 6px;
-    font-weight: 600;
-    font-size: 0.95rem;
+    margin-bottom: 5px;
+    font-weight: bold;
 }
 
-input[type="text"],
-input[type="email"],
-select,
-textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 1rem;
-    background-color: #ffffff;
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field select,
+.form-field textarea {
+    width: 450px;
+    max-width: 100%;
+    padding: 6px;
+    border: 1px solid #777;
+    font-size: 14px;
+    box-sizing: border-box;
 }
 
-input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-}
-
-.input-error {
-    border-color: #ef4444 !important;
+.error-input {
+    border: 2px solid red !important;
 }
 
 .error-message {
-    color: #ef4444;
-    font-size: 0.85rem;
-    margin-top: 4px;
+    color: red;
+    font-size: 13px;
+    margin-top: 3px;
 }
 
-button[type="submit"], .btn {
-    display: inline-block;
-    background-color: #2563eb;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 6px;
+button[type="submit"] {
+    padding: 6px 16px;
+    font-size: 14px;
     cursor: pointer;
-    text-decoration: none;
 }
 
-button[type="submit"]:hover, .btn:hover {
-    background-color: #1d4ed8;
-}
-
-/* Уведомления */
+/* Сообщения */
 .alert-success {
-    background-color: #dcfce7;
-    border: 1px solid #bbf7d0;
-    color: #166534;
-    padding: 12px 16px;
-    border-radius: 6px;
-    margin-bottom: 20px;
+    color: green;
+    background-color: #eafaea;
+    border: 1px solid green;
+    padding: 10px;
+    margin-bottom: 15px;
 }
 
 .alert-danger {
-    background-color: #fee2e2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
-    padding: 12px 16px;
-    border-radius: 6px;
-    margin-bottom: 20px;
+    color: red;
+    background-color: #faeaea;
+    border: 1px solid red;
+    padding: 10px;
+    margin-bottom: 15px;
 }
 
-/* Таблицы */
+/* Таблица */
 table {
-    width: 100%;
     border-collapse: collapse;
+    width: 100%;
     margin-top: 15px;
-    background: #ffffff;
+}
+
+table, th, td {
+    border: 1px solid black;
 }
 
 th, td {
-    padding: 12px 16px;
-    border: 1px solid #e2e8f0;
+    padding: 8px;
     text-align: left;
-    font-size: 0.95rem;
 }
 
 th {
-    background-color: #f8fafc;
-    font-weight: 600;
-    color: #475569;
-}
-
-tr:nth-child(even) {
-    background-color: #fbfcfe;
-}
-
-/* Подвал (Footer) */
-footer {
-    background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
-    padding: 20px 30px;
-    text-align: center;
-    color: #64748b;
-    font-size: 0.9rem;
+    background-color: #f0f0f0;
 }

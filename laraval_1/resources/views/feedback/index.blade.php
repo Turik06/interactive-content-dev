@@ -1,55 +1,40 @@
 @extends('layouts.app')
 
-@section('title', 'Список сохраненных заявок')
+@section('title', 'Таблица данных')
 
 @section('content')
-    <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <div>
-                <h1>Сохраненные данные (из JSON файлов)</h1>
-                <p>Всего записей: <strong>{{ count($feedbacks) }}</strong></p>
-            </div>
-            <div>
-                <a href="{{ route('feedback.create') }}" class="btn">+ Добавить запись</a>
-            </div>
-        </div>
+    <h1>Таблица сохраненных данных</h1>
+    <p>Всего записей: {{ count($feedbacks) }}</p>
+    <p><a href="{{ route('feedback.create') }}">Добавить новую запись</a></p>
 
-        @if(count($feedbacks) > 0)
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>№</th>
-                            <th>Дата и время</th>
-                            <th>Имя</th>
-                            <th>Email</th>
-                            <th>Тема</th>
-                            <th>Сообщение</th>
-                            <th>Файл JSON</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($feedbacks as $index => $item)
-                            <tr>
-                                <td>{{ $index + 1 }}</td>
-                                <td style="white-space: nowrap;">{{ $item['created_at'] ?? '—' }}</td>
-                                <td><strong>{{ $item['name'] ?? '—' }}</strong></td>
-                                <td><a href="mailto:{{ $item['email'] ?? '' }}">{{ $item['email'] ?? '—' }}</a></td>
-                                <td>{{ $item['topic'] ?? '—' }}</td>
-                                <td style="max-width: 300px; word-break: break-word;">{{ $item['message'] ?? '—' }}</td>
-                                <td><code>{{ $item['filename'] ?? '—' }}</code></td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @else
-            <div style="text-align: center; padding: 40px 20px; background-color: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 15px;">
-                    📭 В хранилище пока нет сохраненных JSON-файлов с данными.
-                </p>
-                <a href="{{ route('feedback.create') }}" class="btn">Заполнить первую форму</a>
-            </div>
-        @endif
-    </div>
+    @if(count($feedbacks) > 0)
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Дата</th>
+                    <th>Имя</th>
+                    <th>Email</th>
+                    <th>Тема</th>
+                    <th>Сообщение</th>
+                    <th>Имя файла JSON</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($feedbacks as $index => $item)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $item['created_at'] ?? '' }}</td>
+                        <td>{{ $item['name'] ?? '' }}</td>
+                        <td>{{ $item['email'] ?? '' }}</td>
+                        <td>{{ $item['topic'] ?? '' }}</td>
+                        <td>{{ $item['message'] ?? '' }}</td>
+                        <td>{{ $item['filename'] ?? '' }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @else
+        <p>Записей пока нет. <a href="{{ route('feedback.create') }}">Заполните форму</a>, чтобы добавить первую запись.</p>
+    @endif
 @endsection
