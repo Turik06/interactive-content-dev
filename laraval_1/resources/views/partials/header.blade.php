@@ -1,5 +1,5 @@
 <header>
-    <h2>Учебное приложение на Laravel</h2>
+    <h2>Лабораторная работа: Laravel</h2>
     <nav>
         <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Главная</a>
         <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">О проекте</a>

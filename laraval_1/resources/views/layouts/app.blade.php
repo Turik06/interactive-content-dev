@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Laravel Приложение')</title>
-    <!-- Базовые стили приложения -->
+    <!-- Стили приложения -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
 
-    <!-- Вставка хедера (логотип и навигация) -->
-    @include('partials.header')
+    <div class="container">
+        <!-- Вставка хедера (логотип и навигация) -->
+        @include('partials.header')
 
-    <!-- Основной контент страницы -->
-    <main>
-        @yield('content')
-    </main>
+        <!-- Основной контент страницы -->
+        <main>
+            @yield('content')
+        </main>
 
-    <!-- Вставка футера -->
-    @include('partials.footer')
+        <!-- Вставка футера -->
+        @include('partials.footer')
+    </div>
 
 </body>
 </html>
