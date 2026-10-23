@@ -1,7 +1,4 @@
-.PHONY: run test
+.PHONY: run
 
 run:
 	$(MAKE) -C laravel_1 run
-
-test:
-	$(MAKE) -C laravel_1 test
