@@ -11,11 +11,11 @@
 В проекте выполнены все пункты технического задания:
 
 1. **Создание проекта:**
-   * Проект развернут на фреймворке Laravel через Composer в директории `laraval_1`.
+   * Проект развернут на фреймворке Laravel через Composer в директории `laravel_1`.
 
 2. **Базовые настройки:**
    * Сгенерирован секретный ключ шифрования `APP_KEY`.
-   * Установлен часовой пояс: `'timezone' => 'Europe/Moscow'`.
+   * Установлен часовой пояс Иркутска: `'timezone' => 'Asia/Irkutsk'`.
    * Настроена русская локализация: `'locale' => 'ru'`, `'fallback_locale' => 'ru'`.
    * Режим отладки включен: `APP_DEBUG=true`.
 
@@ -36,7 +36,7 @@
 
 5. **Представления (Views) и Blade-шаблоны:**
    * `resources/views/layouts/app.blade.php` — единый базовый лейаут с подключением CSS.
-   * `resources/views/partials/header.blade.php` — вставка шапки с логотипом и активным меню навигации.
+   * `resources/views/partials/header.blade.php` — вставка шапки с логотипом (герб Иркутской области) и активным меню навигации.
    * `resources/views/partials/footer.blade.php` — вставка подвала страницы.
    * `resources/views/home.blade.php` и `about.blade.php` — расширения базового лейаута (`@extends`, `@section`).
    * Простые, понятные и аккуратные стили оформления в `public/css/style.css`.
@@ -57,14 +57,17 @@
 ## Структура ключевых файлов проекта
 
 ```text
-laraval_1/
+laravel_1/
 ├── app/Http/Controllers/
 │   ├── PageController.php          # Контроллер статических страниц
 │   └── FeedbackController.php      # Контроллер формы и вывода JSON-данных
 ├── config/
 │   └── app.php                     # Настройки timezone, locale, debug
-├── public/css/
-│   └── style.css                   # Базовые стили приложения
+├── public/
+│   ├── css/
+│   │   └── style.css               # Базовые стили приложения
+│   └── img/
+│       └── irkutsk_coat_of_arms.svg# Логотип (герб Иркутской области)
 ├── resources/views/
 │   ├── layouts/
 │   │   └── app.blade.php           # Базовый макет
@@ -94,7 +97,7 @@ make run
 ```
 Сервер запустится по адресу: [http://localhost:8000](http://localhost:8000).
 
-*(Команду можно запускать как из корневой папки репозитория, так и из папки `laraval_1`).*
+*(Команду можно запускать как из корневой папки репозитория, так и из папки `laravel_1`).*
 
 ---
 
