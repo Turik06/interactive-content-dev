@@ -7,21 +7,13 @@ use Illuminate\Support\Facades\Storage;
 
 class FeedbackController extends Controller
 {
-    /**
-     * Отображение страницы с формой (GET /feedback).
-     */
     public function create()
     {
         return view('feedback.create');
     }
 
-    /**
-     * Обработка отправки формы (POST /feedback).
-     * Валидация и сохранение данных в уникальный JSON-файл.
-     */
     public function store(Request $request)
     {
-        // 1. Серверная валидация данных формы с понятными русскими сообщениями
         $validated = $request->validate([
             'name' => 'required|string|min:2|max:50',
             'email' => 'required|email|max:100',
@@ -37,7 +29,6 @@ class FeedbackController extends Controller
             'message.min' => 'Сообщение должно содержать как минимум 5 символов.',
         ]);
 
-        // 2. Подготовка массива данных с добавлением времени создания
         $data = [
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -46,42 +37,45 @@ class FeedbackController extends Controller
             'created_at' => now()->format('Y-m-d H:i:s'),
         ];
 
-        // 3. Формирование уникального имени файла
-        // Пример: feedback_20261023_091500_653abc123.json
-        $filename = 'feedback_' . now()->format('Ymd_His') . '_' . uniqid() . '.json';
+        // сохраняем в отдельный json
+        $disk = Storage::disk('local');
+        $folder = 'feedback';
 
-        // 4. Сохранение данных в JSON файл в хранилище storage/app/private/feedback/
+        if (!$disk->exists($folder)) {
+            $disk->makeDirectory($folder);
+        }
+
+        $filename = $folder . '/feedback_' . now()->format('Ymd_His') . '_' . uniqid() . '.json';
         $jsonContent = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-        Storage::disk('local')->put('feedback/' . $filename, $jsonContent);
+        $disk->put($filename, $jsonContent);
 
-        // 5. Перенаправление обратно с сообщением об успехе
         return redirect()->route('feedback.create')
-            ->with('success', 'Данные успешно сохранены в файл: ' . $filename);
+            ->with('success', 'Данные успешно сохранены в файл: ' . basename($filename));
     }
 
-    /**
-     * Вывод всех сохраненных записей из JSON-файлов в виде таблицы (GET /feedback/list).
-     */
     public function index()
     {
-        // Получаем список всех файлов в папке feedback
-        $files = Storage::disk('local')->files('feedback');
+        $disk = Storage::disk('local');
+        $folder = 'feedback';
         $feedbacks = [];
 
-        foreach ($files as $file) {
-            // Читаем только файлы с расширением .json
-            if (pathinfo($file, PATHINFO_EXTENSION) === 'json') {
-                $content = Storage::disk('local')->get($file);
-                $data = json_decode($content, true);
+        if ($disk->exists($folder)) {
+            $files = $disk->files($folder);
 
-                if (is_array($data)) {
-                    $data['filename'] = basename($file);
-                    $feedbacks[] = $data;
+            foreach ($files as $file) {
+                if (pathinfo($file, PATHINFO_EXTENSION) === 'json') {
+                    $content = $disk->get($file);
+                    $data = json_decode($content, true);
+
+                    if (is_array($data)) {
+                        $data['filename'] = basename($file);
+                        $feedbacks[] = $data;
+                    }
                 }
             }
         }
 
-        // Сортируем: новые записи отображаются первыми
+        // свежие записи сверху
         usort($feedbacks, function ($a, $b) {
             return strcmp($b['created_at'] ?? '', $a['created_at'] ?? '');
         });

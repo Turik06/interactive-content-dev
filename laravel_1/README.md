@@ -10,4 +10,9 @@ make run
 php artisan serve
 ```
 
+Либо через Docker Compose (PHP-FPM + Nginx + MySQL):
+```bash
+docker compose up -d
+```
+
 Приложение доступно по адресу: [http://localhost:8000](http://localhost:8000).
