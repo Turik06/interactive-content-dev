@@ -62,9 +62,9 @@
             <label for="topic">Тема обращения *</label>
             <select id="topic" name="topic" class="@error('topic') error-input @enderror">
                 <option value="">-- Выберите тему --</option>
-                <option value="Вопрос по лабораторной работе" {{ old('topic') == 'Вопрос по лабораторной работе' ? 'selected' : '' }}>Вопрос по лабораторной работе</option>
-                <option value="Отзыв о задании" {{ old('topic') == 'Отзыв о задании' ? 'selected' : '' }}>Отзыв о задании</option>
-                <option value="Предложение по проекту" {{ old('topic') == 'Предложение по проекту' ? 'selected' : '' }}>Предложение по проекту</option>
+                <option value="Вопрос" {{ old('topic') == 'Вопрос' ? 'selected' : '' }}>Вопрос</option>
+                <option value="Отзыв" {{ old('topic') == 'Отзыв' ? 'selected' : '' }}>Отзыв</option>
+                <option value="Предложение" {{ old('topic') == 'Предложение' ? 'selected' : '' }}>Предложение</option>
                 <option value="Другое" {{ old('topic') == 'Другое' ? 'selected' : '' }}>Другое</option>
             </select>
             @error('topic')

@@ -1,3 +1,3 @@
 <footer>
-    <p>Лабораторная работа: «Laravel: Начало». Преподаватель: Шабалин.</p>
+    <p>&copy; 2026 Feedback App</p>
 </footer>

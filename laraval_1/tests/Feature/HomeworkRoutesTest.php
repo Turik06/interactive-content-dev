@@ -26,7 +26,7 @@ class HomeworkRoutesTest extends TestCase
         $response = $this->get('/about');
 
         $response->assertStatus(200);
-        $response->assertSee('Шабалин');
+        $response->assertSee('О проекте');
     }
 
     /**
@@ -61,8 +61,8 @@ class HomeworkRoutesTest extends TestCase
         $payload = [
             'name' => 'Тестовый Студент',
             'email' => 'student@example.com',
-            'topic' => 'Отзыв о курсе',
-            'message' => 'Отличная лабораторная работа по фреймворку Laravel!',
+            'topic' => 'Отзыв',
+            'message' => 'Отличное простое веб-приложение на Laravel!',
         ];
 
         $response = $this->post('/feedback', $payload);
@@ -78,7 +78,7 @@ class HomeworkRoutesTest extends TestCase
         $content = json_decode(Storage::disk('local')->get($files[0]), true);
         $this->assertEquals('Тестовый Студент', $content['name']);
         $this->assertEquals('student@example.com', $content['email']);
-        $this->assertEquals('Отзыв о курсе', $content['topic']);
+        $this->assertEquals('Отзыв', $content['topic']);
     }
 
     /**
