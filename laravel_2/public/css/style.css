@@ -1,0 +1,380 @@
+/* Простой и естественный студенческий стиль */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #222222;
+    background-color: #ffffff;
+    padding: 20px;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+header {
+    border-bottom: 2px solid #dddddd;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #222222;
+}
+
+.logo-img {
+    height: 38px;
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222222;
+}
+
+/* Навигация */
+nav {
+    margin-top: 6px;
+}
+
+nav a {
+    color: #0056b3;
+    text-decoration: none;
+    margin-right: 18px;
+    font-size: 15px;
+    display: inline-block;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav a.active {
+    font-weight: bold;
+    color: #000000;
+    border-bottom: 2px solid #0056b3;
+    padding-bottom: 2px;
+}
+
+/* Заголовки */
+h1 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: #222222;
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    color: #333333;
+}
+
+p {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* Панель действий в шапке страниц */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.page-header h1 {
+    margin-bottom: 0;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    background-color: #0066cc;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    padding: 6px 14px;
+    border-radius: 3px;
+    border: 1px solid #0055aa;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: normal;
+}
+
+.btn:hover {
+    background-color: #0052a3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #545b62;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+    border-color: #d43f3a;
+}
+
+.btn-danger:hover {
+    background-color: #c9302c;
+}
+
+.btn-sm {
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+/* Фильтры */
+.filter-box {
+    background-color: #f9f9f9;
+    border: 1px solid #dddddd;
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 3px;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.filter-item label {
+    font-weight: bold;
+}
+
+.filter-item input[type="search"],
+.filter-item select {
+    padding: 5px 8px;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+/* Таблицы */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+    border: 1px solid #cccccc;
+}
+
+table th, table td {
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    text-align: left;
+    vertical-align: middle;
+}
+
+table th {
+    background-color: #f2f2f2;
+    color: #333333;
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/* Теги и бейджи */
+.badge {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 12px;
+    border-radius: 3px;
+    background-color: #e9ecef;
+    color: #495057;
+    margin-right: 4px;
+}
+
+.badge-status {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.badge-draft {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+/* Формы ввода */
+.form-box {
+    margin-top: 10px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 460px;
+    max-width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #bbbbbb;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0066cc;
+}
+
+.error-text {
+    color: #d9534f;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal !important;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Детальная карточка */
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+}
+
+.details-table td {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+}
+
+.details-table td:first-child {
+    width: 160px;
+    font-weight: bold;
+    background-color: #f7f7f7;
+    color: #444444;
+}
+
+/* Блок комментариев */
+.comments-section {
+    margin-top: 24px;
+    border-top: 1px solid #dddddd;
+    padding-top: 16px;
+}
+
+.comment-item {
+    background-color: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.comment-meta {
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 5px;
+}
+
+.comment-meta strong {
+    color: #222222;
+}
+
+.comment-text {
+    font-size: 14px;
+    color: #333333;
+}
+
+/* Уведомления */
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.alert-danger {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* Футер */
+footer {
+    border-top: 1px solid #dddddd;
+    padding-top: 15px;
+    margin-top: 30px;
+    font-size: 13px;
+    color: #666666;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
