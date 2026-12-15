@@ -4,13 +4,13 @@
 
 ## Запуск
 
-Команду запусти из корня проекта.
+Запустите команду из корня проекта.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1 --directory js-app
 ```
 
-Открой http://localhost:8000.
+Откройте [localhost:8000](http://localhost:8000/).
 
 ## Бонус
 
@@ -26,4 +26,4 @@ php artisan migrate
 php artisan serve --port=8001 --no-reload
 ```
 
-Открой http://localhost:8001/notes.
+Откройте страницу `/notes` на порту `8001`.
