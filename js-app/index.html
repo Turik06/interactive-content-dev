@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои заметки</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      color: #222;
+      background: #f4f2ec;
+    }
+
+    .notes-page {
+      max-width: 860px;
+    }
+
+    .notes-title {
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #222;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .form-title {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .note-form,
+    .list-group-item {
+      padding: 14px;
+      background: #fffdf7;
+    }
+
+    .note-form {
+      border: 2px solid #333;
+    }
+
+    .list-group {
+      --bs-list-group-border-color: #555;
+      --bs-list-group-border-radius: 0;
+    }
+
+    .list-group-item.pinned {
+      border-left: 4px solid #214a7d;
+      background: #ecf1f6;
+    }
+
+    .list-group-item h2 {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .note-text {
+      white-space: pre-wrap;
+    }
+
+    .form-label,
+    legend {
+      font-weight: bold;
+    }
+
+    .form-control,
+    .form-select,
+    .form-check-input {
+      border-color: #666;
+      font-size: inherit;
+    }
+
+    .form-control,
+    .form-select,
+    .form-check-input[type="checkbox"],
+    .alert {
+      border-radius: 0;
+    }
+
+    .btn {
+      --bs-btn-border-radius: 0;
+      --bs-btn-font-weight: 600;
+    }
+
+    .btn-primary {
+      --bs-btn-bg: #214a7d;
+      --bs-btn-border-color: #214a7d;
+      --bs-btn-hover-bg: #18385e;
+      --bs-btn-hover-border-color: #18385e;
+      --bs-btn-active-bg: #18385e;
+      --bs-btn-active-border-color: #18385e;
+    }
+
+    .btn-outline-primary {
+      --bs-btn-color: #214a7d;
+      --bs-btn-border-color: #214a7d;
+      --bs-btn-hover-bg: #214a7d;
+      --bs-btn-hover-border-color: #214a7d;
+    }
+
+    .btn-outline-danger {
+      --bs-btn-color: #8a2424;
+      --bs-btn-border-color: #8a2424;
+      --bs-btn-hover-bg: #8a2424;
+      --bs-btn-hover-border-color: #8a2424;
+    }
+
+    .form-check-input:checked {
+      background-color: #214a7d;
+      border-color: #214a7d;
+    }
+
+    :is(.btn, .form-control, .form-select, .form-check-input):focus-visible {
+      outline: 2px solid #214a7d;
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <main id="app" class="container notes-page py-4">
+    <h1 class="notes-title">Мои заметки</h1>
+    <p v-if="storageError" class="alert alert-danger" role="alert">{{ storageError }}</p>
+    <p v-if="busy" class="text-body-secondary" role="status">Обращение к серверу…</p>
+    <button v-if="!ready && !busy" type="button" class="btn btn-outline-primary mb-3" @click="loadServerNotes">
+      Загрузить список снова
+    </button>
+    <p class="text-body-secondary" role="status">
+      <span v-if="ready && notes.length === 0">Пока нет заметок.</span>
+      <span v-if="notes.length">Всего заметок: {{ notes.length }}</span>
+    </p>
+    <ul v-if="notes.length" class="list-group mb-4">
+      <li v-for="note in sortedNotes" :key="note.id" class="list-group-item" :class="{ pinned: note.pinned }">
+        <h2 class="text-break">{{ note.title }}</h2>
+        <p v-if="note.text" class="note-text text-break">{{ note.text }}</p>
+        <p class="text-body-secondary mb-2">
+          {{ categories[note.category] }} · {{ note.priority === 'high' ? 'Высокий приоритет' : 'Обычный приоритет' }}
+          <span v-if="note.pinned"> · Закреплена</span>
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-primary btn-sm" :disabled="busy" @click="editNote(note)">
+            Редактировать
+          </button>
+          <button type="button" class="btn btn-outline-danger btn-sm" :disabled="busy" @click="deleteNote(note.id)">
+            Удалить
+          </button>
+        </div>
+      </li>
+    </ul>
+
+    <h2 class="form-title mt-4">{{ form.id === null ? 'Новая заметка' : 'Редактирование заметки' }}</h2>
+    <form class="note-form" @submit.prevent="saveNote">
+      <fieldset :disabled="busy || !ready">
+        <div class="mb-3">
+          <label for="title" class="form-label">Заголовок</label>
+          <input id="title" ref="title" v-model.trim="form.title" type="text" class="form-control"
+                 :maxlength="serverMode ? 255 : null"
+                 :aria-invalid="Boolean(error)" :aria-describedby="error ? 'title-error' : null">
+          <p v-if="error" id="title-error" class="text-danger mt-1 mb-0" role="alert">{{ error }}</p>
+        </div>
+        <div class="mb-3">
+          <label for="text" class="form-label">Текст заметки</label>
+          <textarea id="text" v-model="form.text" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="category" class="form-label">Категория</label>
+          <select id="category" v-model="form.category" class="form-select">
+            <option v-for="(label, value) in categories" :key="value" :value="value">{{ label }}</option>
+          </select>
+        </div>
+        <fieldset class="mb-3">
+          <legend class="fs-6">Приоритет</legend>
+          <label class="form-check">
+            <input v-model="form.priority" type="radio" name="priority" value="normal" class="form-check-input">
+            Обычный
+          </label>
+          <label class="form-check">
+            <input v-model="form.priority" type="radio" name="priority" value="high" class="form-check-input">
+            Высокий
+          </label>
+        </fieldset>
+        <label class="form-check mb-3">
+          <input v-model="form.pinned" type="checkbox" class="form-check-input">
+          Закрепить
+        </label>
+        <button type="submit" class="btn btn-primary">{{ form.id === null ? 'Добавить' : 'Сохранить' }}</button>
+        <button v-if="form.id !== null" type="button" class="btn btn-outline-secondary ms-2" @click="resetForm">
+          Отмена
+        </button>
+      </fieldset>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.34/dist/vue.global.prod.js"></script>
+  <script>
+    const storageKey = 'interactive-content-notes'
+    const serverMode = /^\/notes\/?$/.test(window.location.pathname)
+
+    async function requestNotes(path = '', options = {}) {
+      const response = await fetch('/api/notes' + path, {
+        ...options,
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        cache: 'no-store'
+      })
+
+      if (!response.ok) {
+        throw new Error('Ошибка запроса')
+      }
+
+      if (response.status !== 204) {
+        return response.json()
+      }
+    }
+
+    function emptyNote() {
+      return {
+        id: null,
+        title: '',
+        text: '',
+        category: 'personal',
+        priority: 'normal',
+        pinned: false
+      }
+    }
+
+    Vue.createApp({
+      data() {
+        return {
+          notes: [],
+          nextId: 1,
+          form: emptyNote(),
+          serverMode,
+          ready: !serverMode,
+          busy: false,
+          requestId: null,
+          categories: {
+            personal: 'Личное',
+            study: 'Учёба',
+            work: 'Работа'
+          },
+          error: '',
+          storageError: ''
+        }
+      },
+      created() {
+        if (this.serverMode) {
+          this.loadServerNotes()
+          return
+        }
+
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey))
+          if (saved === null) {
+            return
+          }
+
+          if (!Array.isArray(saved.notes) || !Number.isSafeInteger(saved.nextId) || saved.nextId < 1) {
+            throw new Error('Неверный формат заметок')
+          }
+
+          this.notes = saved.notes
+          this.nextId = saved.nextId
+        } catch {
+          this.storageError = 'Не удалось загрузить заметки из браузера.'
+        }
+      },
+      computed: {
+        sortedNotes() {
+          return [...this.notes].sort((first, second) => Number(second.pinned) - Number(first.pinned))
+        }
+      },
+      methods: {
+        loadServerNotes() {
+          return this.runServerRequest(async () => {
+            this.notes = await requestNotes()
+            this.ready = true
+          }, 'Не удалось загрузить заметки с сервера.')
+        },
+        async runServerRequest(action, errorMessage) {
+          this.busy = true
+          this.storageError = ''
+          try {
+            await action()
+            return true
+          } catch {
+            this.storageError = errorMessage
+            return false
+          } finally {
+            this.busy = false
+          }
+        },
+        async saveNote() {
+          if (this.busy || !this.ready) {
+            return
+          }
+
+          if (!this.form.title) {
+            this.error = 'Введите заголовок.'
+            return
+          }
+
+          this.error = ''
+          if (this.serverMode) {
+            await this.saveServerNote()
+            return
+          }
+
+          const notes = [...this.notes]
+          let nextId = this.nextId
+          if (this.form.id === null) {
+            notes.push({ ...this.form, id: nextId })
+            nextId += 1
+          } else {
+            const index = notes.findIndex(note => note.id === this.form.id)
+            notes[index] = { ...this.form }
+          }
+
+          if (this.updateNotes(notes, nextId)) {
+            this.resetForm()
+          }
+        },
+        async saveServerNote() {
+          const saved = await this.runServerRequest(async () => {
+            const note = { ...this.form }
+            if (note.id === null) {
+              this.requestId ??= crypto.randomUUID()
+              note.request_id = this.requestId
+              const created = await requestNotes('', {
+                method: 'POST',
+                body: JSON.stringify(note)
+              })
+              this.notes.push(created)
+            } else {
+              const updated = await requestNotes('/' + note.id, {
+                method: 'PATCH',
+                body: JSON.stringify(note)
+              })
+              const index = this.notes.findIndex(item => item.id === updated.id)
+              this.notes[index] = updated
+            }
+          }, 'Не удалось сохранить заметку на сервере. Попробуйте ещё раз.')
+
+          if (saved) {
+            this.resetForm()
+          }
+        },
+        editNote(note) {
+          this.form = { ...note }
+          this.requestId = null
+          this.error = ''
+          this.$refs.title.focus()
+        },
+        async deleteNote(id) {
+          if (this.busy) {
+            return
+          }
+
+          const notes = this.notes.filter(note => note.id !== id)
+          if (this.serverMode) {
+            const deleted = await this.runServerRequest(
+              () => requestNotes('/' + id, { method: 'DELETE' }),
+              'Не удалось удалить заметку с сервера.'
+            )
+            if (!deleted) {
+              return
+            }
+            this.notes = notes
+          } else if (!this.updateNotes(notes)) {
+            return
+          }
+
+          if (this.form.id === id) {
+            this.resetForm()
+          } else {
+            this.$refs.title.focus()
+          }
+        },
+        updateNotes(notes, nextId = this.nextId) {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify({ notes, nextId }))
+          } catch {
+            this.storageError = 'Не удалось сохранить изменения в браузере.'
+            return false
+          }
+
+          this.notes = notes
+          this.nextId = nextId
+          this.storageError = ''
+          return true
+        },
+        resetForm() {
+          this.form = emptyNote()
+          this.requestId = null
+          this.error = ''
+          this.$refs.title.focus()
+        }
+      }
+    }).mount('#app')
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "notes-server-check",
+  "private": true,
+  "scripts": {
+    "check": "node server-check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
