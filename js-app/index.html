@@ -195,18 +195,23 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@3.5.34/dist/vue.global.prod.js"></script>
   <script>
     const storageKey = 'interactive-content-notes'
-    const serverMode = /^\/notes\/?$/.test(window.location.pathname)
+    const pagePath = window.location.pathname
+    const serverMode = pagePath === '/notes' || pagePath === '/notes/'
 
-    async function requestNotes(path = '', options = {}) {
-      const response = await fetch('/api/notes' + path, {
-        ...options,
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json'
-        },
+    async function requestNotes(method, id = null, note = null) {
+      const url = id === null ? '/api/notes' : '/api/notes/' + id
+      const options = {
+        method,
+        headers: { Accept: 'application/json' },
         cache: 'no-store'
-      })
+      }
 
+      if (note !== null) {
+        options.headers['Content-Type'] = 'application/json'
+        options.body = JSON.stringify(note)
+      }
+
+      const response = await fetch(url, options)
       if (!response.ok) {
         throw new Error('Ошибка запроса')
       }
@@ -274,21 +279,14 @@
         }
       },
       methods: {
-        loadServerNotes() {
-          return this.runServerRequest(async () => {
-            this.notes = await requestNotes()
-            this.ready = true
-          }, 'Не удалось загрузить заметки с сервера.')
-        },
-        async runServerRequest(action, errorMessage) {
+        async loadServerNotes() {
           this.busy = true
           this.storageError = ''
           try {
-            await action()
-            return true
+            this.notes = await requestNotes('GET')
+            this.ready = true
           } catch {
-            this.storageError = errorMessage
-            return false
+            this.storageError = 'Не удалось загрузить заметки с сервера.'
           } finally {
             this.busy = false
           }
@@ -304,49 +302,45 @@
           }
 
           this.error = ''
-          if (this.serverMode) {
-            await this.saveServerNote()
-            return
-          }
-
-          const notes = [...this.notes]
+          this.storageError = ''
+          let note = { ...this.form }
+          const isNew = note.id === null
           let nextId = this.nextId
-          if (this.form.id === null) {
-            notes.push({ ...this.form, id: nextId })
-            nextId += 1
-          } else {
-            const index = notes.findIndex(note => note.id === this.form.id)
-            notes[index] = { ...this.form }
-          }
 
-          if (this.updateNotes(notes, nextId)) {
-            this.resetForm()
-          }
-        },
-        async saveServerNote() {
-          const saved = await this.runServerRequest(async () => {
-            const note = { ...this.form }
-            if (note.id === null) {
-              this.requestId ??= crypto.randomUUID()
-              note.request_id = this.requestId
-              const created = await requestNotes('', {
-                method: 'POST',
-                body: JSON.stringify(note)
-              })
-              this.notes.push(created)
-            } else {
-              const updated = await requestNotes('/' + note.id, {
-                method: 'PATCH',
-                body: JSON.stringify(note)
-              })
-              const index = this.notes.findIndex(item => item.id === updated.id)
-              this.notes[index] = updated
+          try {
+            if (this.serverMode) {
+              this.busy = true
+              if (isNew) {
+                if (this.requestId === null) {
+                  this.requestId = crypto.randomUUID()
+                }
+                note.request_id = this.requestId
+                note = await requestNotes('POST', null, note)
+              } else {
+                note = await requestNotes('PATCH', note.id, note)
+              }
+            } else if (isNew) {
+              note.id = nextId
+              nextId += 1
             }
-          }, 'Не удалось сохранить заметку на сервере. Попробуйте ещё раз.')
 
-          if (saved) {
-            this.resetForm()
+            const notes = [...this.notes]
+            if (isNew) {
+              notes.push(note)
+            } else {
+              const index = notes.findIndex(item => item.id === note.id)
+              notes[index] = note
+            }
+
+            this.updateNotes(notes, nextId)
+          } catch {
+            this.storageError = 'Не удалось сохранить заметку. Попробуйте ещё раз.'
+            return
+          } finally {
+            this.busy = false
           }
+
+          this.resetForm()
         },
         editNote(note) {
           this.form = { ...note }
@@ -359,18 +353,20 @@
             return
           }
 
-          const notes = this.notes.filter(note => note.id !== id)
-          if (this.serverMode) {
-            const deleted = await this.runServerRequest(
-              () => requestNotes('/' + id, { method: 'DELETE' }),
-              'Не удалось удалить заметку с сервера.'
-            )
-            if (!deleted) {
-              return
+          this.storageError = ''
+          try {
+            if (this.serverMode) {
+              this.busy = true
+              await requestNotes('DELETE', id)
             }
-            this.notes = notes
-          } else if (!this.updateNotes(notes)) {
+
+            const notes = this.notes.filter(note => note.id !== id)
+            this.updateNotes(notes)
+          } catch {
+            this.storageError = 'Не удалось удалить заметку.'
             return
+          } finally {
+            this.busy = false
           }
 
           if (this.form.id === id) {
@@ -380,17 +376,12 @@
           }
         },
         updateNotes(notes, nextId = this.nextId) {
-          try {
+          if (!this.serverMode) {
             localStorage.setItem(storageKey, JSON.stringify({ notes, nextId }))
-          } catch {
-            this.storageError = 'Не удалось сохранить изменения в браузере.'
-            return false
           }
 
           this.notes = notes
           this.nextId = nextId
-          this.storageError = ''
-          return true
         },
         resetForm() {
           this.form = emptyNote()
